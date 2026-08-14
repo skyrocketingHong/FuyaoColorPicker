@@ -1,0 +1,39 @@
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+
+# Gradle and local machine configuration
+.gradle/
+.kotlin/
+local.properties
+signing.properties
+/gradle/gradle-daemon-jvm.properties
+
+# Local Android signing material
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+
+# Build outputs
+**/build/
+/app/release/
+*.apk
+*.aab
+*.hprof
+*.log
+
+# Native build intermediates
+.cxx/
+.externalNativeBuild/
+
+# Android Studio capture output
+captures/
+
+# macOS Finder metadata
+.DS_Store

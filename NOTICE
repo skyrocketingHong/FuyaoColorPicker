@@ -1,0 +1,28 @@
+Fuyao Color
+Copyright (C) 2026 skyrocketingHong
+
+Fuyao Color is distributed under the GNU Affero General Public License,
+version 3 only (AGPL-3.0-only). See LICENSE.
+
+This project is a substantial Kotlin and Jetpack Compose rewrite based on the
+behavior and reference data of the legacy Color Picker Android application:
+
+  Project name: Color Picker
+  Android package: com.nauj27.android.colorpicker
+  Baseline release: 3.1 (versionCode 20130326)
+  Historical source: https://code.google.com/p/colorpicker/
+  Archived package record:
+    https://apt.izzysoft.de/fdroid/index/apk/com.nauj27.android.colorpicker?repo=archive
+
+The archived project record identifies Color Picker as GPL-3.0-only. Material
+derived from or reconstructed from that baseline, including applicable RAL
+reference data and behavior, remains subject to the GNU General Public License,
+version 3 only. The retained license text is available at
+LICENSES/GPL-3.0.txt. Original copyright and attribution notices remain in
+effect where applicable.
+
+Fuyao Color changes include its product identity and package namespace,
+Kotlin and Jetpack Compose architecture, Material 3 interface, modern image
+input, continuous sampling and zoom gestures, wide-gamut and perceptual color
+representations, CSS named colors, image and Ultra HDR inspection, adaptive
+layouts, localization, state restoration, and build/signing setup.
