@@ -2,6 +2,14 @@
   <a href="README.md">English</a> | 简体中文
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/icon_dark_512.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/icon_light_512.png" />
+    <img src="docs/icon_light_512.png" width="128" height="128" alt="Fuyao Color" />
+  </picture>
+</p>
+
 <h1 align="center">Fuyao Color</h1>
 
 <p align="center">
@@ -10,7 +18,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&amp;logoColor=white" alt="Android 8.0 或更高版本">
-  <img src="https://img.shields.io/badge/version-27.0-4F6B00" alt="版本 27.0">
+  <img src="https://img.shields.io/badge/version-27.0.1-4F6B00" alt="版本 27.0.1">
   <img src="https://img.shields.io/badge/Kotlin-2.4.10-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.4.10">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-blue" alt="AGPL-3.0-only 许可证"></a>
 </p>
@@ -19,7 +27,7 @@ Fuyao Color 通过 Android 系统 Photo Picker 或系统相机导入图片，连
 
 应用会保留解码后图片的色彩空间信息，而不是把所有图片归并为一个显示值。当图片、Android 版本和显示设备均支持时，Fuyao Color 还可以读取 Ultra HDR 增益图参数并请求 HDR 展示。
 
-当前版本：**27.0** · 应用 ID **`ing.fuyaoskyrocket.colorpicker`**
+当前版本：**27.0.1** · 应用 ID **`ing.fuyaoskyrocket.colorpicker`**
 
 ## 项目脉络
 

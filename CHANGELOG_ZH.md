@@ -4,6 +4,13 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。
 
+## 27.0.1（2026-12-13）
+
+### 优化
+
+- 更新桌面图标，提供浅色和深色背景，并为系统主题图标更新单色图层。“关于”弹窗改为显示彩色图标。
+- 更新 Google Play 图标素材，中英文 README 均可根据明暗主题切换图标。
+
 ## 27.0（2026-08-14）
 
 Fuyao Color 以最初的 Color Picker 3.1（`com.nauj27.android.colorpicker`，`versionCode` 20130326）为基线进行了大幅重写，在保留选择或拍摄图片、获取触摸位置颜色、显示 RGB/HEX 和查找最近似 RAL 颜色能力的同时，按照当前 Android 与 Material 3 能力重新构建产品功能、代码架构、界面和色彩工作流。

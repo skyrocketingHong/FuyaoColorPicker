@@ -2,6 +2,14 @@
   English | <a href="README_ZH.md">简体中文</a>
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/icon_dark_512.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/icon_light_512.png" />
+    <img src="docs/icon_light_512.png" width="128" height="128" alt="Fuyao Color" />
+  </picture>
+</p>
+
 <h1 align="center">Fuyao Color</h1>
 
 <p align="center">
@@ -10,7 +18,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&amp;logoColor=white" alt="Android 8.0 or later">
-  <img src="https://img.shields.io/badge/version-27.0-4F6B00" alt="Version 27.0">
+  <img src="https://img.shields.io/badge/version-27.0.1-4F6B00" alt="Version 27.0.1">
   <img src="https://img.shields.io/badge/Kotlin-2.4.10-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.4.10">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-blue" alt="AGPL-3.0-only license"></a>
 </p>
@@ -19,7 +27,7 @@ Fuyao Color imports an image through the Android system Photo Picker or camera, 
 
 The app keeps the decoded image's color-space information visible instead of reducing every image to one display value. When the image, Android version, and display support it, Fuyao Color can also inspect Ultra HDR gain-map data and request HDR presentation.
 
-Current release: **27.0** · Application ID **`ing.fuyaoskyrocket.colorpicker`**
+Current release: **27.0.1** · Application ID **`ing.fuyaoskyrocket.colorpicker`**
 
 ## Project lineage
 

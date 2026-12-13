@@ -27,8 +27,8 @@ android {
         applicationId = "ing.fuyaoskyrocket.colorpicker"
         minSdk = 26
         targetSdk = 37
-        versionCode = 27
-        versionName = "27.0"
+        versionCode = 28
+        versionName = "27.0.1"
         manifestPlaceholders["appLabel"] = "Fuyao Color"
     }
 

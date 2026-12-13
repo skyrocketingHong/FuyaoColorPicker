@@ -4,6 +4,13 @@ English | [简体中文](./CHANGELOG_ZH.md)
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## 27.0.1 (2026-12-13)
+
+### Changed
+
+- Updated the launcher icon with light and dark backgrounds and a new monochrome layer for themed icons. The About dialog now shows the full-color artwork.
+- Updated the Google Play icon asset and added light and dark icons to both READMEs.
+
 ## 27.0 (2026-08-14)
 
 Fuyao Color is a substantial rewrite of the original Color Picker 3.1 baseline (`com.nauj27.android.colorpicker`, `versionCode` 20130326), preserving image selection or capture, touched-point sampling, RGB/HEX output, and nearest-RAL lookup while rebuilding the product, architecture, interface, and color workflow around current Android and Material 3 capabilities.
