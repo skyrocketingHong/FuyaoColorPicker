@@ -51,8 +51,16 @@ Place FuyaoUI 27.0.0 next to this checkout. Publish its local Maven artifacts be
 ```bash
 (cd ../FuyaoUI && ./gradlew :core:publishReleasePublicationToStagingRepository :ui:publishReleasePublicationToStagingRepository :liquidglass:publishReleasePublicationToStagingRepository)
 ./gradlew :app:assembleRelease
-adb install -r app/build/outputs/apk/release/app-release.apk
+python3 - <<'PY'
+import json, pathlib, subprocess
+folder = pathlib.Path('app/build/outputs/apk/release')
+outputs = json.loads((folder / 'output-metadata.json').read_text())['elements']
+apk = folder / next(item['outputFile'] for item in outputs if not item['filters'])
+subprocess.run(['adb', 'install', '-r', apk], check=True)
+PY
 ```
+
+Each build type produces four ABI splits and one universal APK. Select files using `output-metadata.json`. GitHub tag builds include signed Release and Debug APKs with separate verified certificates. Debug and Debug Unsigned include the ribbon and error dialog. Unsigned APKs are separate build options. See `docs/Integration.md` in FuyaoUI for signing configuration.
 
 ### Signing and Variants
 

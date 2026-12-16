@@ -51,8 +51,16 @@ Fuyao Color 通过 Android 系统 Photo Picker 或系统相机导入图片并实
 ```bash
 (cd ../FuyaoUI && ./gradlew :core:publishReleasePublicationToStagingRepository :ui:publishReleasePublicationToStagingRepository :liquidglass:publishReleasePublicationToStagingRepository)
 ./gradlew :app:assembleRelease
-adb install -r app/build/outputs/apk/release/app-release.apk
+python3 - <<'PY'
+import json, pathlib, subprocess
+folder = pathlib.Path('app/build/outputs/apk/release')
+outputs = json.loads((folder / 'output-metadata.json').read_text())['elements']
+apk = folder / next(item['outputFile'] for item in outputs if not item['filters'])
+subprocess.run(['adb', 'install', '-r', apk], check=True)
+PY
 ```
+
+每种类型提供四个架构包及一个通用包，用 `output-metadata.json` 选择 APK。GitHub 版本标签构建同时提供 Release 和 Debug，分别验证发布证书与开发证书。Debug 和 Debug Unsigned 带右上角标及异常报告。未签名包仅供单独构建。签名配置见 FuyaoUI 的 `docs/Integration_ZH.md`。
 
 ### 签名与构建变体
 
