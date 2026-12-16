@@ -3,7 +3,11 @@ import java.util.Properties
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
+    id("ing.fuyaoskyrocket.ui.apk") version "27.0.0"
 }
+
+val productVersion = "27.0.1"
+fuyaoApk { marketingVersion.set(productVersion) }
 
 val signingProperties = Properties()
 val signingPropertiesFile = rootProject.file("signing.properties")
@@ -29,7 +33,7 @@ android {
         minSdk = 26
         targetSdk = 37
         versionCode = 28
-        versionName = "27.0.1"
+        versionName = productVersion
         manifestPlaceholders["appLabel"] = "Fuyao Color"
     }
 
@@ -90,6 +94,8 @@ android {
 }
 
 dependencies {
+    debugImplementation("ing.fuyaoskyrocket.ui:diagnostics:27.0.0")
+    add("debugUnsignedImplementation", "ing.fuyaoskyrocket.ui:diagnostics:27.0.0")
     implementation("ing.fuyaoskyrocket.ui:liquidglass:27.0.0")
     implementation("androidx.core:core-ktx:1.16.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
