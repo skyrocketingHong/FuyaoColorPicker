@@ -13,8 +13,10 @@
         android:theme="@style/Theme.FuyaoColor"
         tools:targetApi="33">
 
+        <meta-data android:name="ing.fuyaoskyrocket.ui.LOCALES" android:resource="@xml/locales_config" />
         <activity
-            android:name=".MainActivity"
+            android:name=".MainActivity" android:theme="@style/Theme.Fuyao.Starting"
+            android:windowSoftInputMode="adjustResize"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

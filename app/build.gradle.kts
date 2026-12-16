@@ -22,6 +22,7 @@ val hasPrivateSigningProperties = listOf(
 android {
     namespace = "ing.fuyaoskyrocket.colorpicker"
     compileSdk = 37
+    compileSdkMinor = 2
 
     defaultConfig {
         applicationId = "ing.fuyaoskyrocket.colorpicker"
@@ -89,6 +90,7 @@ android {
 }
 
 dependencies {
+    implementation("ing.fuyaoskyrocket.ui:liquidglass:27.0.0")
     implementation("androidx.core:core-ktx:1.16.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
     implementation("androidx.activity:activity-compose:1.11.0")

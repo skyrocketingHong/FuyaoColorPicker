@@ -1,25 +1,18 @@
 package ing.fuyaoskyrocket.colorpicker.ui.components
 
 import androidx.annotation.StringRes
+import ing.fuyaoskyrocket.ui.FuyaoTabs
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SecondaryScrollableTabRow
 import androidx.compose.material3.Tab
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.colorpicker.R
 import ing.fuyaoskyrocket.colorpicker.domain.model.SampledColor
-import ing.fuyaoskyrocket.colorpicker.ui.theme.FuyaoDimensions
 
-private enum class ColorValueTab(@StringRes val labelResource: Int) {
+internal enum class ColorValueTab(@StringRes val labelResource: Int) {
     SRGB(R.string.color_tab_srgb),
     DISPLAY_P3(R.string.color_tab_display_p3),
     BT2020(R.string.color_tab_bt2020),
@@ -31,38 +24,15 @@ private enum class ColorValueTab(@StringRes val labelResource: Int) {
     RAL(R.string.color_tab_ral),
 }
 
-/** Compact Material 3 secondary tabs placed beside the fixed magnifier. */
+/** The labels and the horizontal pager share the same page index. */
 @Composable
 internal fun ColorValueTabRow(
     selectedTabIndex: Int,
     onTabSelected: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val tabs = ColorValueTab.entries
-    val safeSelectedIndex = selectedTabIndex.coerceIn(tabs.indices)
-    SecondaryScrollableTabRow(
-        selectedTabIndex = safeSelectedIndex,
-        modifier = modifier.fillMaxWidth(),
-        containerColor = Color.Transparent,
-        edgePadding = 0.dp,
-        divider = {
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        },
-    ) {
-        tabs.forEachIndexed { index, tab ->
-            Tab(
-                selected = safeSelectedIndex == index,
-                onClick = { onTabSelected(index) },
-                text = {
-                    Text(
-                        text = stringResource(tab.labelResource),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
-            )
-        }
-    }
+    FuyaoTabs(ColorValueTab.entries.map { stringResource(it.labelResource) },
+        selectedTabIndex, onTabSelected, modifier)
 }
 
 /** Fixed-height values for the selected color-space tab. */
@@ -75,11 +45,7 @@ internal fun ColorValueContent(
     val selectedTab = ColorValueTab.entries.getOrElse(selectedTabIndex) {
         ColorValueTab.SRGB
     }
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = FuyaoDimensions.colorValuesContentMinHeight),
-    ) {
+    Box(modifier.fillMaxWidth()) {
         when (selectedTab) {
             ColorValueTab.SRGB -> SrgbContent(sampledColor)
             ColorValueTab.DISPLAY_P3 -> DisplayP3Content(sampledColor)

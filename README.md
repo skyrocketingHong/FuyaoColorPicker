@@ -11,13 +11,13 @@
 <h1 align="center">Fuyao Color</h1>
 
 <p align="center">
-  Material 3 Android image color picker with wide-gamut, perceptual color, CSS Color 4, RAL, and Ultra HDR inspection.
+  An Android image color picker built with FuyaoUI. Inspect wide-gamut and perceptual colors, CSS Color 4 values, RAL matches, and Ultra HDR metadata.
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&amp;logoColor=white" alt="Android 8.0+">
   <img src="https://img.shields.io/badge/version-27.0.1-4F6B00" alt="Version 27.0.1">
-  <img src="https://img.shields.io/badge/Kotlin-2.4.10-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.4.10">
+  <img src="https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.4.21">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-blue" alt="AGPL-3.0-only"></a>
 </p>
 
@@ -31,7 +31,7 @@ Current release: **27.0.1** · Application ID: `ing.fuyaoskyrocket.colorpicker`
 - **Wide-gamut and perceptual values**: Displays separate sRGB, Display P3, Rec.2020, and A98 RGB results alongside HEX, RGB, HSL, generic CMYK, CIELAB/CIELCH, OKLab/OKLCH, and D50/D65 XYZ. Long-press any value row to copy it.
 - **CSS Color 4 and RAL matching**: Generates CSS Color 4 `rgb()`, `hsl()`, `lab()`, `lch()`, `oklab()`, `oklch()`, and `color()` expressions, matches all 148 opaque CSS named colors (exact 8-bit sRGB or nearest perceptual OKLab), and finds the nearest RAL reference with code, name, HEX, and RGB.
 - **Image metadata and Ultra HDR**: Inspects resolution, pixel format, decoded color space, transfer function, white point, RGB primaries, and Ultra HDR gain-map parameters, with an HDR presentation toggle when supported.
-- **Adaptive Material 3 UI**: Edge-to-edge transparent system bars, dedicated portrait, landscape, tablet, and foldable layouts (using Jetpack WindowManager), state preservation across rotation, and English / Simplified Chinese localization.
+- **Adaptive UI**: FuyaoUI supplies 11 themes and shared settings. The compact title and sampler stay fixed while results scroll. Layouts adapt to portrait, landscape, tablets, and foldables using Jetpack WindowManager. The app preserves state across rotation and supports English and Simplified Chinese.
 
 ## Usage
 
@@ -44,9 +44,12 @@ Current release: **27.0.1** · Application ID: `ing.fuyaoskyrocket.colorpicker`
 
 ## Prerequisites and Build
 
-Requires Android 8.0 (API 26)+ to run, and JDK 17 with Android SDK Platform 37 (Gradle 9.6.1, AGP 9.2.1, Kotlin 2.4.10) to build.
+Requires Android 8.0 (API 26)+ to run, and JDK 17 with Android SDK platforms 37.0 and 37.2 (Gradle 9.9.3, AGP 9.5.3, Kotlin 2.4.21) to build.
+
+Place FuyaoUI 27.0.0 next to this checkout. Publish its local Maven artifacts before the first build and after library changes. If the artifacts already exist, skip the first command and pass `-PfuyaoRepository=<repository URI>` to the app build.
 
 ```bash
+(cd ../FuyaoUI && ./gradlew :core:publishReleasePublicationToStagingRepository :ui:publishReleasePublicationToStagingRepository :liquidglass:publishReleasePublicationToStagingRepository)
 ./gradlew :app:assembleRelease
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
@@ -73,7 +76,7 @@ Unsigned APKs cannot be installed directly. Shared Android Studio run configurat
 | `app/src/main/java/.../domain/model/` | Color, photo, and picker data models |
 | `app/src/main/java/.../platform/` | Android platform and edge-to-edge system bar wrappers |
 | `app/src/main/java/.../presentation/` | `ColorPickerViewModel` and recoverable viewport/picker state |
-| `app/src/main/java/.../ui/` | Material 3 screens, adaptive/foldable layouts, gestures, canvas, and tokens |
+| `app/src/main/java/.../ui/` | FuyaoUI screens, adaptive/foldable layouts, gestures, canvas, and tokens |
 | `app/src/main/res/` | English / Simplified Chinese strings, themes, and launcher icons |
 | `docs/` | App icons and color/HDR technical reference |
 | `.run/`, `signing.properties.example` | Shared Android Studio run configs and signing template |

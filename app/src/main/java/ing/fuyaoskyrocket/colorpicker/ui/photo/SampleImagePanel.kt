@@ -8,13 +8,15 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
+import ing.fuyaoskyrocket.ui.component.FuyaoIcon
+import ing.fuyaoskyrocket.ui.AppUiTheme
+import ing.fuyaoskyrocket.ui.component.FuyaoText
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -26,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -60,7 +61,7 @@ internal fun SampleImagePanel(
     onSampleAt: (x: Int, y: Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val shape = MaterialTheme.shapes.extraLarge
+    val shape = AppUiTheme.shapes.card.roundedShape()
     var viewportSize by remember { mutableStateOf(IntSize.Zero) }
 
     val layout = layoutFor(
@@ -84,8 +85,8 @@ internal fun SampleImagePanel(
     Box(
         modifier = modifier
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+            .background(AppUiTheme.palette.quietContainer)
+            .border(1.dp, AppUiTheme.palette.divider, shape)
             .onSizeChanged { viewportSize = it },
     ) {
         AndroidView(
@@ -134,12 +135,12 @@ internal fun SampleImagePanel(
  */
 @Composable
 internal fun EmptyImagePanel(modifier: Modifier = Modifier) {
-    val shape = MaterialTheme.shapes.extraLarge
+    val shape = AppUiTheme.shapes.card.roundedShape()
     Box(
         modifier = modifier
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape),
+            .background(AppUiTheme.palette.secondarySurface)
+            .border(1.dp, AppUiTheme.palette.divider, shape),
         contentAlignment = Alignment.Center,
     ) {
         Column(
@@ -148,23 +149,23 @@ internal fun EmptyImagePanel(modifier: Modifier = Modifier) {
                 .widthIn(max = 320.dp)
                 .padding(FuyaoSpacing.large),
         ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_colorize),
+            FuyaoIcon(
+                imageVector = ImageVector.vectorResource(R.drawable.ic_colorize),
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
+                tint = AppUiTheme.palette.accent,
                 modifier = Modifier.size(64.dp),
             )
             Spacer(modifier = Modifier.height(FuyaoSpacing.medium))
-            Text(
+            FuyaoText(
                 text = stringResource(R.string.empty_image_title),
-                style = MaterialTheme.typography.titleMedium,
+                style = AppUiTheme.textStyles.itemTitle,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(FuyaoSpacing.small))
-            Text(
+            FuyaoText(
                 text = stringResource(R.string.empty_image_body),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.bodyMedium,
+                color = AppUiTheme.palette.muted,
+                style = AppUiTheme.textStyles.body,
                 textAlign = TextAlign.Center,
             )
         }

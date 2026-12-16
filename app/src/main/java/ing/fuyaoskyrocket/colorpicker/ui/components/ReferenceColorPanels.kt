@@ -1,28 +1,14 @@
 package ing.fuyaoskyrocket.colorpicker.ui.components
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import ing.fuyaoskyrocket.ui.component.FuyaoValueTable
+import ing.fuyaoskyrocket.ui.component.ValueItem
+import ing.fuyaoskyrocket.ui.component.FuyaoColorSample
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.colorpicker.R
 import ing.fuyaoskyrocket.colorpicker.domain.model.SampledColor
-import ing.fuyaoskyrocket.colorpicker.ui.theme.FuyaoDimensions
-import ing.fuyaoskyrocket.colorpicker.ui.theme.FuyaoSpacing
 import java.util.Locale
 
 @Composable
@@ -37,14 +23,14 @@ internal fun CssNamedColorContent(sampledColor: SampledColor?, modifier: Modifie
         )
     }
     val names = match?.names?.joinToString(" / ").orEmpty()
-    ColorValuePanel(
+    FuyaoValueTable(
         items = listOf(
-            ColorValueItem(stringResource(R.string.color_value_hex), match?.color?.hex),
-            ColorValueItem(stringResource(R.string.color_value_rgb), match?.color?.rgbComponents),
+            ValueItem(stringResource(R.string.color_value_hex), match?.color?.hex),
+            ValueItem(stringResource(R.string.color_value_rgb), match?.color?.rgbComponents),
         ),
         modifier = modifier,
         header = {
-            ReferenceColorHeader(
+            FuyaoColorSample(
                 color = match?.color?.argb?.let { Color(it) },
                 title = names,
                 subtitle = status,
@@ -56,59 +42,18 @@ internal fun CssNamedColorContent(sampledColor: SampledColor?, modifier: Modifie
 @Composable
 internal fun RalValueContent(sampledColor: SampledColor?, modifier: Modifier = Modifier) {
     val match = sampledColor?.match
-    ColorValuePanel(
+    FuyaoValueTable(
         items = listOf(
-            ColorValueItem(stringResource(R.string.color_value_hex), match?.hex),
-            ColorValueItem(stringResource(R.string.color_value_rgb), match?.rgbComponents),
+            ValueItem(stringResource(R.string.color_value_hex), match?.hex),
+            ValueItem(stringResource(R.string.color_value_rgb), match?.rgbComponents),
         ),
         modifier = modifier,
         header = {
-            ReferenceColorHeader(
+            FuyaoColorSample(
                 color = match?.let { Color(it.red, it.green, it.blue) },
                 title = match?.let { stringResource(R.string.ral_code, it.code) }.orEmpty(),
                 subtitle = match?.name.orEmpty(),
             )
         },
     )
-}
-
-@Composable
-private fun ReferenceColorHeader(
-    color: Color?,
-    title: String,
-    subtitle: String,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(FuyaoSpacing.compact),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        val shape = MaterialTheme.shapes.medium
-        Box(
-            modifier = Modifier
-                .size(FuyaoDimensions.colorSwatchSize)
-                .clip(shape)
-                .background(color ?: MaterialTheme.colorScheme.surfaceContainerHighest)
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape),
-        )
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.Center,
-        ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                text = subtitle,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.bodySmall,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
 }

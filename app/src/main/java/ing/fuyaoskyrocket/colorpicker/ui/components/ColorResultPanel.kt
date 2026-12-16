@@ -1,5 +1,21 @@
 package ing.fuyaoskyrocket.colorpicker.ui.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
+import ing.fuyaoskyrocket.ui.LocalAppMotionEnabled
+import ing.fuyaoskyrocket.ui.app.LocalTabAnimation
+import ing.fuyaoskyrocket.ui.component.*
+import kotlinx.coroutines.launch
+import ing.fuyaoskyrocket.ui.AppUiTheme
 import android.graphics.Bitmap
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
@@ -13,29 +29,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CornerSize
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.colorpicker.R
 import ing.fuyaoskyrocket.colorpicker.domain.model.PhotoColorInfo
@@ -43,7 +48,7 @@ import ing.fuyaoskyrocket.colorpicker.domain.model.SampledColor
 import ing.fuyaoskyrocket.colorpicker.ui.theme.FuyaoDimensions
 import ing.fuyaoskyrocket.colorpicker.ui.theme.FuyaoSpacing
 
-/** Material 3 supporting panel for the magnifier, image controls, and color values. */
+/** Theme-aware supporting panel for the magnifier, image controls, and color values. */
 @Composable
 internal fun ColorResultPanel(
     bitmap: Bitmap?,
@@ -55,7 +60,10 @@ internal fun ColorResultPanel(
     expandColorValues: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
-    var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
+    val pages = rememberPagerState { ColorValueTab.entries.size }
+    val scope = rememberCoroutineScope()
+    val motion = LocalAppMotionEnabled.current
+    val animation = LocalTabAnimation.current
     val canToggleHdr = photoColorInfo?.hasGainmap == true
     val hdrStateDescription = when {
         !canToggleHdr -> stringResource(R.string.hdr_action_unavailable)
@@ -63,21 +71,12 @@ internal fun ColorResultPanel(
         else -> stringResource(R.string.hdr_action_off)
     }
 
-    val cardShape = if (expandColorValues) {
-        MaterialTheme.shapes.large.copy(
-            bottomStart = CornerSize(0.dp),
-            bottomEnd = CornerSize(0.dp),
-        )
-    } else {
-        MaterialTheme.shapes.large
-    }
-
-    Card(
+    val radius = AppUiTheme.shapes.card.radius
+    val bottom = if (expandColorValues) 0.dp else radius
+    FuyaoSurface(
         modifier = modifier,
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-        ),
-        shape = cardShape,
+        shape = RoundedCornerShape(radius, radius, bottom, bottom),
+        color = AppUiTheme.palette.surface,
     ) {
         Column(
             modifier = if (expandColorValues) {
@@ -101,18 +100,27 @@ internal fun ColorResultPanel(
                 canToggleHdr = canToggleHdr,
                 hdrDisplayEnabled = hdrDisplayEnabled,
                 hdrStateDescription = hdrStateDescription,
-                selectedTabIndex = selectedTabIndex,
-                onTabSelected = { selectedTabIndex = it },
+                selectedTabIndex = pages.currentPage,
+                onTabSelected = { target ->
+                    scope.launch {
+                        if (motion) pages.animateScrollToPage(target, animationSpec = animation.spec)
+                        else pages.scrollToPage(target)
+                    }
+                },
                 onShowPhotoInfo = onShowPhotoInfo,
                 onHdrDisplayEnabledChange = onHdrDisplayEnabledChange,
                 modifier = Modifier.fillMaxWidth(),
             )
             Spacer(modifier = Modifier.height(FuyaoSpacing.extraSmall))
-            ColorValueContent(
-                selectedTabIndex = selectedTabIndex,
-                sampledColor = sampledColor,
-                modifier = if (expandColorValues) Modifier.weight(1f) else Modifier,
-            )
+            androidx.compose.foundation.layout.Box(Modifier.weight(1f).fillMaxWidth()) {
+                FuyaoPager(pages, onSettled = {}) { index ->
+                    // Keep the sampler and title fixed. Only the result viewport scrolls.
+                    val clearance = WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding()
+                    FuyaoPage(padding = PaddingValues(top = 8.dp, bottom = clearance + 12.dp)) {
+                        ColorValueContent(index, sampledColor)
+                    }
+                }
+            }
         }
     }
 }
@@ -267,22 +275,19 @@ private fun SampleInfoLine(
         horizontalArrangement = Arrangement.spacedBy(FuyaoSpacing.small),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
+        FuyaoText(
             text = label,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            style = MaterialTheme.typography.labelMedium,
+            color = AppUiTheme.palette.muted,
+            style = AppUiTheme.textStyles.label,
             fontWeight = FontWeight.Medium,
             maxLines = 1,
         )
-        Text(
+        FuyaoText(
             text = value,
             modifier = Modifier.weight(1f),
-            color = MaterialTheme.colorScheme.onSurface,
-            style = MaterialTheme.typography.labelMedium,
+            color = AppUiTheme.palette.foreground,
+            style = AppUiTheme.textStyles.label.copy(fontFamily = FontFamily.Monospace),
             fontWeight = FontWeight.Medium,
-            fontFamily = FontFamily.Monospace,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
         )
     }
 }
@@ -297,30 +302,19 @@ private fun ResultIconAction(
     modifier: Modifier = Modifier,
     stateDescription: String? = null,
 ) {
-    val iconColor = MaterialTheme.colorScheme.onSurfaceVariant
-    IconButton(
-        onClick = onClick,
+    val palette = AppUiTheme.palette
+    val iconColor = when {
+        !enabled -> palette.muted.copy(alpha = .38f)
+        selected -> palette.onSelected
+        else -> palette.surfaceContent
+    }
+    FuyaoIconButton(
+        onClick, modifier.size(FuyaoDimensions.resultActionButtonSize)
+            .then(if (selected) Modifier.background(palette.selected, CircleShape) else Modifier)
+            .semantics { stateDescription?.let { this.stateDescription = it } },
         enabled = enabled,
-        colors = IconButtonDefaults.iconButtonColors(
-            containerColor = if (selected) {
-                MaterialTheme.colorScheme.secondaryContainer
-            } else {
-                Color.Transparent
-            },
-            contentColor = iconColor,
-            disabledContainerColor = Color.Transparent,
-            disabledContentColor = iconColor.copy(alpha = 0.38f),
-        ),
-        modifier = modifier
-            .size(FuyaoDimensions.resultActionButtonSize)
-            .semantics {
-                stateDescription?.let { this.stateDescription = it }
-            },
     ) {
-        Icon(
-            painter = painterResource(iconResource),
-            contentDescription = contentDescription,
-            modifier = Modifier.size(FuyaoDimensions.resultActionIconSize),
-        )
+        FuyaoIcon(ImageVector.vectorResource(iconResource), contentDescription,
+            Modifier.size(FuyaoDimensions.resultActionIconSize), iconColor)
     }
 }

@@ -2,7 +2,7 @@ package ing.fuyaoskyrocket.colorpicker.ui.photo
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
+import ing.fuyaoskyrocket.ui.AppUiTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -21,7 +21,7 @@ internal fun SamplingIndicator(
     sampledColor: SampledColor,
     layout: ImageLayout,
 ) {
-    val markerColor = MaterialTheme.colorScheme.primary
+    val markerColor = AppUiTheme.palette.accent
     Canvas(modifier = Modifier.fillMaxSize()) {
         val tap = bitmapToViewport(
             Offset(sampledColor.sourceX + 0.5f, sampledColor.sourceY + 0.5f),

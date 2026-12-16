@@ -11,13 +11,13 @@
 <h1 align="center">Fuyao Color</h1>
 
 <p align="center">
-  Material 3 Android 图片取色器，支持广色域、感知色彩、CSS Color 4、RAL 参考色与 Ultra HDR 参数查看。
+  基于 FuyaoUI 的 Android 图片取色器，支持广色域、感知色彩、CSS Color 4、RAL 参考色与 Ultra HDR 参数查看。
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&amp;logoColor=white" alt="Android 8.0+">
   <img src="https://img.shields.io/badge/version-27.0.1-4F6B00" alt="版本 27.0.1">
-  <img src="https://img.shields.io/badge/Kotlin-2.4.10-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.4.10">
+  <img src="https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.4.21">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-blue" alt="AGPL-3.0-only"></a>
 </p>
 
@@ -31,7 +31,7 @@ Fuyao Color 通过 Android 系统 Photo Picker 或系统相机导入图片并实
 - **广色域与感知色彩**：分别给出 sRGB、Display P3、Rec.2020 和 A98 RGB 数值，同时提供 HEX、RGB、HSL、通用 CMYK、CIELAB/CIELCH、OKLab/OKLCH 与 D50/D65 XYZ，长按任意色值行即可复制。
 - **CSS Color 4 与 RAL 匹配**：输出 CSS Color 4 的 `rgb()`、`hsl()`、`lab()`、`lch()`、`oklab()`、`oklch()` 和 `color()` 语法；匹配全部 148 个不透明 CSS 命名色（8 位 sRGB 精确匹配或 OKLab 最近似）；查找最近似 RAL 参考色并显示编号、名称、HEX 与 RGB。
 - **图片元数据与 Ultra HDR**：查看分辨率、像素格式、解码色彩空间、传递函数、白点、RGB 原色坐标以及 Ultra HDR 增益图参数，支持在可用时开关 HDR 显示。
-- **Material 3 自适应界面**：全屏 Edge-to-Edge 透明系统栏，针对竖屏、横屏、平板和折叠屏（Jetpack WindowManager）提供独立布局，旋转屏幕自动恢复状态，支持简体中文和英文。
+- **自适应界面**：FuyaoUI 提供 11 套主题和统一设置。取色区与小标题固定，结果独立滚动。针对竖屏、横屏、平板和折叠屏（Jetpack WindowManager）提供独立布局，旋转屏幕自动恢复状态，支持简体中文和英文。
 
 ## 使用方法
 
@@ -44,9 +44,12 @@ Fuyao Color 通过 Android 系统 Photo Picker 或系统相机导入图片并实
 
 ## 环境要求与构建
 
-运行需要 Android 8.0（API 26）及以上；构建需要 JDK 17 与 Android SDK Platform 37（Gradle 9.6.1、AGP 9.2.1、Kotlin 2.4.10）。
+运行需要 Android 8.0（API 26）及以上；构建需要 JDK 17 与 Android SDK Platform 37.0、37.2（Gradle 9.9.3、AGP 9.5.3、Kotlin 2.4.21）。
+
+将 FuyaoUI 27.0.0 与本仓库放在同一父目录。首次构建或修改公共库后，先生成本地 Maven 制品，再构建应用。如果已有这组制品，可跳过第一条命令，在应用构建时用 `-PfuyaoRepository=<仓库 URI>` 指定位置。
 
 ```bash
+(cd ../FuyaoUI && ./gradlew :core:publishReleasePublicationToStagingRepository :ui:publishReleasePublicationToStagingRepository :liquidglass:publishReleasePublicationToStagingRepository)
 ./gradlew :app:assembleRelease
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
@@ -73,7 +76,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 | `app/src/main/java/.../domain/model/` | 颜色、图片与取色器数据模型 |
 | `app/src/main/java/.../platform/` | Android 平台封装与 Edge-to-Edge 系统栏处理 |
 | `app/src/main/java/.../presentation/` | `ColorPickerViewModel` 与可恢复的视口及取色状态 |
-| `app/src/main/java/.../ui/` | Material 3 页面、自适应/折叠屏布局、手势、画布与设计 Token |
+| `app/src/main/java/.../ui/` | FuyaoUI 页面、自适应/折叠屏布局、手势、画布与设计 Token |
 | `app/src/main/res/` | 中英文字符串、主题与桌面图标资源 |
 | `docs/` | 应用图标与色彩/HDR 技术说明 |
 | `.run/`、`signing.properties.example` | Android Studio 共享运行配置与签名模板 |

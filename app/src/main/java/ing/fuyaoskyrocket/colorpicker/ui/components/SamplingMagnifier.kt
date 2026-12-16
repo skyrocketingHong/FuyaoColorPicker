@@ -2,7 +2,7 @@ package ing.fuyaoskyrocket.colorpicker.ui.components
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.Canvas
-import androidx.compose.material3.MaterialTheme
+import ing.fuyaoskyrocket.ui.AppUiTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -31,9 +31,9 @@ internal fun SamplingMagnifier(
     modifier: Modifier = Modifier,
 ) {
     val imageBitmap = remember(bitmap) { bitmap?.asImageBitmap() }
-    val emptyColor = MaterialTheme.colorScheme.surfaceContainerHighest
-    val outlineColor = MaterialTheme.colorScheme.outline
-    val primaryColor = MaterialTheme.colorScheme.primary
+    val emptyColor = AppUiTheme.palette.quietContainer
+    val outlineColor = AppUiTheme.palette.muted
+    val primaryColor = AppUiTheme.palette.accent
 
     Canvas(modifier = modifier.semantics { this.contentDescription = contentDescription }) {
         val diameter = size.minDimension
