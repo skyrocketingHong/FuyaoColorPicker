@@ -46,13 +46,15 @@ internal fun colorPickerApp(vm: ColorPickerViewModel): AppSpec {
         description = stringResource(R.string.about_description),
         author = "扶摇skyrocketing",
         projectUrl = project,
-        sections = listOf(AppSection(stringResource(R.string.about_features), listOf(
-            AppRow.Info("sample", stringResource(R.string.gallery) + " / " + stringResource(R.string.camera),
-                stringResource(R.string.result_empty_hint)),
+        features = listOf(
             AppRow.Info("spaces", stringResource(R.string.photo_color_space),
                 stringResource(R.string.about_color_representations)),
             AppRow.Info("hdr", stringResource(R.string.photo_display_hdr), stringResource(R.string.photo_hdr_ultra_hdr)),
-        ))),
+        ),
+        usage = listOf(
+            AppRow.Info("sample", stringResource(R.string.gallery) + " / " + stringResource(R.string.camera),
+                stringResource(R.string.result_empty_hint)),
+        ),
         loadLibraries = { listOf(
             LibraryNotice("Fuyao Color", license, licenses = mapOf("AGPL-3.0-only" to "$project/blob/main/LICENSE")),
             LibraryNotice("Color Picker", license, licenses = mapOf("GPL-3.0-only" to "$project/blob/main/LICENSES/GPL-3.0.txt")),
