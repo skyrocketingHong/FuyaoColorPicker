@@ -25,7 +25,7 @@ internal fun PhotoInfoSheet(
     FuyaoValueSheet(visible, onDismiss, stringResource(R.string.photo_info_sheet_title), buildList {
         add(ValueItem(stringResource(R.string.photo_resolution), "${info.width} × ${info.height}"))
         add(ValueItem(stringResource(R.string.photo_pixel_format), info.bitmapConfig))
-        add(ValueItem(stringResource(R.string.photo_color_space), "${info.colorSpaceName} · ${info.colorModel}"))
+        add(ValueItem(stringResource(R.string.photo_color_space), "${info.colorSpaceName} (${info.colorModel})"))
         add(ValueItem(stringResource(R.string.photo_gamut), gamut))
         add(ValueItem(stringResource(R.string.photo_component_range), info.componentRange))
         add(ValueItem(stringResource(R.string.photo_hdr), hdr))
