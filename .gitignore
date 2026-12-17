@@ -21,6 +21,7 @@ signing.properties
 !.env.example
 
 # Build outputs
+/.build-counter
 **/build/
 /app/release/
 *.apk

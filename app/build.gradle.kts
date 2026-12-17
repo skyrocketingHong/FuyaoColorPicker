@@ -7,7 +7,14 @@ plugins {
 }
 
 val productVersion = "27.0.1"
-fuyaoApk { marketingVersion.set(productVersion) }
+val appBuildTrain = "1A"
+val androidVersionBase = 270
+
+fuyaoApk {
+    marketingVersion.set(productVersion)
+    train.set(appBuildTrain)
+    codeBase.set(androidVersionBase)
+}
 
 val signingProperties = Properties()
 val signingPropertiesFile = rootProject.file("signing.properties")
@@ -32,8 +39,8 @@ android {
         applicationId = "ing.fuyaoskyrocket.colorpicker"
         minSdk = 26
         targetSdk = 37
-        versionCode = 28
-        versionName = productVersion
+        versionCode = "${androidVersionBase}001".toInt()
+        versionName = "${appBuildTrain}1"
         manifestPlaceholders["appLabel"] = "Fuyao Color"
     }
 
