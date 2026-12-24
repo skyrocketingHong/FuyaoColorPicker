@@ -28,4 +28,21 @@
     <color name="fuyao_ic_monet_tick">#FFF2ECFD</color>
     <color name="fuyao_ic_monet_core_start">#FFF0B3D5</color>
     <color name="fuyao_ic_monet_core_end">#FFC46C9E</color>
+    <color name="fuyao_ic_obs_bg_start">#FF10141B</color>
+    <color name="fuyao_ic_obs_bg_end">#FF05070B</color>
+    <color name="fuyao_ic_cer_ring_top">#FFC6BDAB</color>
+    <color name="fuyao_ic_cer_ring_mid">#FFA29887</color>
+    <color name="fuyao_ic_cer_ring_bottom">#FF716856</color>
+    <color name="fuyao_ic_cer_face_top">#FFD5CEBE</color>
+    <color name="fuyao_ic_cer_face_bottom">#FFBCB29E</color>
+    <color name="fuyao_ic_obs_ring_top">#FF596475</color>
+    <color name="fuyao_ic_obs_ring_mid">#FF323947</color>
+    <color name="fuyao_ic_obs_ring_bottom">#FF141921</color>
+    <color name="fuyao_ic_obs_face_top">#FF343E4D</color>
+    <color name="fuyao_ic_obs_face_bottom">#FF465263</color>
+    <color name="fuyao_ic_vio_ring_top">#FFAF94FF</color>
+    <color name="fuyao_ic_vio_ring_mid">#FF7645CF</color>
+    <color name="fuyao_ic_vio_ring_bottom">#FF361378</color>
+    <color name="fuyao_ic_vio_face_top">#FF895BE4</color>
+    <color name="fuyao_ic_vio_face_bottom">#FF5627B7</color>
 </resources>

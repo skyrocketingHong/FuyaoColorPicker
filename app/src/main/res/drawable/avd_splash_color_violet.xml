@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/ic_launcher_violet_artwork">
+    <target android:name="barrel" android:animation="@animator/splash_barrel"/>
+    <target android:name="dial" android:animation="@animator/splash_dial"/>
+    <target android:name="reticle" android:animation="@animator/splash_reticle"/>
+    <target android:name="sample" android:animation="@animator/splash_sample"/>
+    <target android:name="glint" android:animation="@animator/splash_glint"/>
+</animated-vector>

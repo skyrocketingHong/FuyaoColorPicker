@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/ic_launcher_classic_artwork">
+    <target android:name="ring" android:animation="@animator/splash_dial"/>
+    <target android:name="pipette" android:animation="@animator/splash_classic_pipette"/>
+    <target android:name="fluid" android:animation="@animator/splash_classic_fluid"/>
+    <target android:name="bulb" android:animation="@animator/splash_classic_bulb"/>
+</animated-vector>
