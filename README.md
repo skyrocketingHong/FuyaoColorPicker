@@ -50,17 +50,17 @@ Place FuyaoUI 27.0.0 next to this checkout. Publish its local Maven artifacts be
 
 ```bash
 (cd ../FuyaoUI && ./gradlew :core:publishReleasePublicationToStagingRepository :ui:publishReleasePublicationToStagingRepository :liquidglass:publishReleasePublicationToStagingRepository)
-./gradlew :app:assembleRelease
+./gradlew :app:assembleDebug
 python3 - <<'PY'
 import json, pathlib, subprocess
-folder = pathlib.Path('app/build/outputs/apk/release')
+folder = pathlib.Path('app/build/outputs/apk/debug')
 outputs = json.loads((folder / 'output-metadata.json').read_text())['elements']
 apk = folder / next(item['outputFile'] for item in outputs if not item['filters'])
 subprocess.run(['adb', 'install', '-r', apk], check=True)
 PY
 ```
 
-Local builds default to signed Release APKs. Pushes to `main`, `beta`, `beta/**` or `vY.M.P-beta…` tags build only signed, debuggable Beta APKs as Actions artifacts. Only stable `vY.M.P` tags enter the release workflow. Each channel provides four ABI splits and a universal APK.
+Use signed Beta APKs (the Gradle debug variant) for local development. Select Release explicitly for production builds. Pushes to `main`, `beta`, `beta/**` or `vY.M.P-beta…` tags build only signed, debuggable Beta APKs as Actions artifacts. Only stable `vY.M.P` tags enter the release workflow. Each channel provides four ABI splits and a universal APK.
 
 ### Signing and Variants
 
