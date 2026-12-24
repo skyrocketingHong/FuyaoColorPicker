@@ -10,8 +10,9 @@ internal object ColorLauncherAliases {
     const val Violet = "ing.fuyaoskyrocket.colorpicker.LauncherViolet"
     const val Obsidian = "ing.fuyaoskyrocket.colorpicker.LauncherObsidian"
     const val Monet = "ing.fuyaoskyrocket.colorpicker.LauncherMonet"
+    const val Classic = "ing.fuyaoskyrocket.colorpicker.LauncherClassic"
 
-    val all = listOf(Default, Violet, Obsidian, Monet)
+    val all = listOf(Default, Violet, Obsidian, Monet, Classic)
 }
 
 @Composable
@@ -44,5 +45,12 @@ internal fun colorAppIcons(): List<AppIconOption> = listOf(
         label = stringResource(R.string.app_icon_monet_label),
         previewRes = R.mipmap.ic_launcher_monet,
         summary = stringResource(R.string.app_icon_monet_summary),
+    ),
+    AppIconOption(
+        id = "classic",
+        aliasName = ColorLauncherAliases.Classic,
+        label = stringResource(R.string.app_icon_classic_label),
+        previewRes = R.mipmap.ic_launcher_classic,
+        summary = stringResource(R.string.app_icon_classic_summary),
     ),
 )

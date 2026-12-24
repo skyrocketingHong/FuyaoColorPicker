@@ -85,4 +85,6 @@
     <string name="app_icon_obsidian_summary">深炭黑哑光测色环，搭配紫光校准芯</string>
     <string name="app_icon_monet_label">动态莫奈</string>
     <string name="app_icon_monet_summary">测色环与腔体自动跟随系统壁纸配色</string>
+    <string name="app_icon_classic_label">经典</string>
+    <string name="app_icon_classic_summary">恢复上一版应用图标</string>
 </resources>

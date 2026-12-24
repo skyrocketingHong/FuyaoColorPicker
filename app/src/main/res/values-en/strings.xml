@@ -85,4 +85,6 @@
     <string name="app_icon_obsidian_summary">Dark charcoal matte colorimeter dial with violet calibration core</string>
     <string name="app_icon_monet_label">Dynamic Monet</string>
     <string name="app_icon_monet_summary">Adapts dial and housing colors to your wallpaper</string>
+    <string name="app_icon_classic_label">Classic</string>
+    <string name="app_icon_classic_summary">Original launcher artwork</string>
 </resources>

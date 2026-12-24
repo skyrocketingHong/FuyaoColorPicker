@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:drawable="@drawable/ic_launcher_artwork">
+    <target android:name="barrel">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="420" android:interpolator="@android:anim/linear_interpolator">
+                <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.9"/>
+                    <keyframe android:fraction="0.69" android:value="1.015" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                    <keyframe android:fraction="1.0" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.9"/>
+                    <keyframe android:fraction="0.69" android:value="1.015" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                    <keyframe android:fraction="1.0" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="dial">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="552" android:interpolator="@android:anim/linear_interpolator">
+                <propertyValuesHolder android:propertyName="rotation" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="-58"/>
+                    <keyframe android:fraction="0.78" android:value="3" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                    <keyframe android:fraction="1.0" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="reticle">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="470" android:interpolator="@android:anim/linear_interpolator">
+                <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="1.24"/>
+                    <keyframe android:fraction="0.14894" android:value="1.24"/>
+                    <keyframe android:fraction="0.73617" android:value="0.9" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                    <keyframe android:fraction="1.0" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="1.24"/>
+                    <keyframe android:fraction="0.14894" android:value="1.24"/>
+                    <keyframe android:fraction="0.73617" android:value="0.9" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                    <keyframe android:fraction="1.0" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="sample">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="612" android:interpolator="@android:anim/linear_interpolator">
+                <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="0.18"/>
+                    <keyframe android:fraction="0.28105" android:value="0.18"/>
+                    <keyframe android:fraction="0.77712" android:value="1.09" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                    <keyframe android:fraction="1.0" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="0.18"/>
+                    <keyframe android:fraction="0.28105" android:value="0.18"/>
+                    <keyframe android:fraction="0.77712" android:value="1.09" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                    <keyframe android:fraction="1.0" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="glint">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="720" android:interpolator="@android:anim/linear_interpolator">
+                <propertyValuesHolder android:propertyName="trimPathEnd" android:valueType="floatType">
+                    <keyframe android:fraction="0" android:value="0"/>
+                    <keyframe android:fraction="0.47222" android:value="0"/>
+                    <keyframe android:fraction="1.0" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+</animated-vector>
