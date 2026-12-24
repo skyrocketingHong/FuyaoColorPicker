@@ -6,7 +6,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
-- Beta builds install alongside Release with the same optimizations. About shows the product version and installed build number.
+- Beta builds install alongside Release and keep debugging and crash reporting enabled. About shows the product version and installed build number.
 
 ## 27.0.1 (2026-12-13)
 

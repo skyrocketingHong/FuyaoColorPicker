@@ -60,7 +60,7 @@ subprocess.run(['adb', 'install', '-r', apk], check=True)
 PY
 ```
 
-Each build type produces four ABI splits and one universal APK. Select files using `output-metadata.json`. GitHub tag builds include signed Release and Beta APKs with separate verified certificates. The debug tasks produce Beta packages with Release optimization. About shows the installed build number. Unsigned APKs are separate build options. See `docs/Integration.md` in FuyaoUI for signing configuration.
+Each build type produces four ABI splits and one universal APK. Select files using `output-metadata.json`. GitHub tag builds include signed Release and Beta APKs with separate verified certificates. The debug tasks produce debuggable Beta packages with the BETA ribbon and crash reports. About shows the installed build number. Unsigned APKs are separate build options. See `docs/Integration.md` in FuyaoUI for signing configuration.
 
 ### Signing and Variants
 

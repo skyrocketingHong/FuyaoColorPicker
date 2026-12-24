@@ -60,7 +60,7 @@ subprocess.run(['adb', 'install', '-r', apk], check=True)
 PY
 ```
 
-每种类型提供四个架构包及一个通用包，用 `output-metadata.json` 选择 APK。GitHub 版本标签构建同时提供 Release 和 Beta，分别验证发布证书与开发证书。debug 任务产出经 Release 优化的 Beta 包。关于页展示安装包内的构建号。未签名包仅供单独构建。签名配置见 FuyaoUI 的 `docs/Integration_ZH.md`。
+每种类型提供四个架构包及一个通用包，用 `output-metadata.json` 选择 APK。GitHub 版本标签构建同时提供 Release 和 Beta，分别验证发布证书与开发证书。debug 任务生成可调试的 Beta 包，保留 BETA 角标和异常报告。关于页展示安装包内的构建号。未签名包仅供单独构建。签名配置见 FuyaoUI 的 `docs/Integration_ZH.md`。
 
 ### 签名与构建变体
 

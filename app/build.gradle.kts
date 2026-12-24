@@ -57,7 +57,7 @@ android {
             isShrinkResources = true
         }
         debug {
-            initWith(getByName("release"))
+            isDebuggable = true
             signingConfig = signingConfigs.getByName("debug")
             applicationIdSuffix = ".beta"
             manifestPlaceholders["appLabel"] = "Fuyao Color Beta"
@@ -67,7 +67,7 @@ android {
             signingConfig = null
             applicationIdSuffix = ".beta.unsigned"
             manifestPlaceholders["appLabel"] = "Fuyao Color Beta Unsigned"
-            matchingFallbacks += "release"
+            matchingFallbacks += "debug"
         }
         create("releaseUnsigned") {
             initWith(getByName("release"))
@@ -91,6 +91,8 @@ android {
 }
 
 dependencies {
+    debugImplementation("ing.fuyaoskyrocket.ui:diagnostics:27.0.0")
+    add("debugUnsignedImplementation", "ing.fuyaoskyrocket.ui:diagnostics:27.0.0")
     implementation("ing.fuyaoskyrocket.ui:liquidglass:27.0.0")
     implementation("androidx.core:core-ktx:1.16.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
