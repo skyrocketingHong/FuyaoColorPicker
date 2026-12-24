@@ -6,14 +6,9 @@ plugins {
     id("ing.fuyaoskyrocket.ui.apk") version "27.0.0"
 }
 
-val productVersion = "27.0.1"
-val appBuildTrain = "1A"
-val androidVersionBase = 270
-
+val appVersion = "27.0.1"
 fuyaoApk {
-    marketingVersion.set(productVersion)
-    train.set(appBuildTrain)
-    codeBase.set(androidVersionBase)
+    productVersion.set(appVersion)
 }
 
 val signingProperties = Properties()
@@ -39,8 +34,6 @@ android {
         applicationId = "ing.fuyaoskyrocket.colorpicker"
         minSdk = 26
         targetSdk = 37
-        versionCode = "${androidVersionBase}001".toInt()
-        versionName = "${appBuildTrain}1"
         manifestPlaceholders["appLabel"] = "Fuyao Color"
     }
 
@@ -58,33 +51,30 @@ android {
     }
 
     buildTypes {
-        getByName("debug") {
-            applicationIdSuffix = ".debug"
-            versionNameSuffix = "-debug"
-            signingConfig = signingConfigs.getByName("debug")
-            manifestPlaceholders["appLabel"] = "Fuyao Color Debug"
-        }
-
-        create("debugUnsigned") {
-            isDebuggable = true
-            applicationIdSuffix = ".debug.unsigned"
-            versionNameSuffix = "-debug-unsigned"
-            signingConfig = null
-            manifestPlaceholders["appLabel"] = "Fuyao Color Debug Unsigned"
-        }
-
         release {
             signingConfig = releaseSigningConfig
             isMinifyEnabled = true
             isShrinkResources = true
         }
-
+        debug {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            applicationIdSuffix = ".beta"
+            manifestPlaceholders["appLabel"] = "Fuyao Color Beta"
+        }
+        create("debugUnsigned") {
+            initWith(getByName("debug"))
+            signingConfig = null
+            applicationIdSuffix = ".beta.unsigned"
+            manifestPlaceholders["appLabel"] = "Fuyao Color Beta Unsigned"
+            matchingFallbacks += "release"
+        }
         create("releaseUnsigned") {
             initWith(getByName("release"))
-            applicationIdSuffix = ".unsigned"
-            versionNameSuffix = "-unsigned"
             signingConfig = null
+            applicationIdSuffix = ".unsigned"
             manifestPlaceholders["appLabel"] = "Fuyao Color Release Unsigned"
+            matchingFallbacks += "release"
         }
     }
 
@@ -101,8 +91,6 @@ android {
 }
 
 dependencies {
-    debugImplementation("ing.fuyaoskyrocket.ui:diagnostics:27.0.0")
-    add("debugUnsignedImplementation", "ing.fuyaoskyrocket.ui:diagnostics:27.0.0")
     implementation("ing.fuyaoskyrocket.ui:liquidglass:27.0.0")
     implementation("androidx.core:core-ktx:1.16.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")

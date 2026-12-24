@@ -60,7 +60,7 @@ subprocess.run(['adb', 'install', '-r', apk], check=True)
 PY
 ```
 
-Each build type produces four ABI splits and one universal APK. Select files using `output-metadata.json`. GitHub tag builds include signed Release and Debug APKs with separate verified certificates. Debug and Debug Unsigned include the ribbon and error dialog. Unsigned APKs are separate build options. See `docs/Integration.md` in FuyaoUI for signing configuration.
+Each build type produces four ABI splits and one universal APK. Select files using `output-metadata.json`. GitHub tag builds include signed Release and Beta APKs with separate verified certificates. The debug tasks produce Beta packages with Release optimization. About shows the installed build number. Unsigned APKs are separate build options. See `docs/Integration.md` in FuyaoUI for signing configuration.
 
 ### Signing and Variants
 
@@ -70,8 +70,8 @@ Copy `signing.properties.example` to `signing.properties` (Git-ignored) and fill
 | --- | --- | --- | --- | --- |
 | Release | `ing.fuyaoskyrocket.colorpicker` | Fuyao Color | `:app:installRelease` | Standard release build (publishable when privately signed) |
 | Release Unsigned | `ing.fuyaoskyrocket.colorpicker.unsigned` | Fuyao Color Release Unsigned | `:app:assembleReleaseUnsigned` | Unsigned release APK for inspection |
-| Debug | `ing.fuyaoskyrocket.colorpicker.debug` | Fuyao Color Debug | `:app:installDebug` | Local development |
-| Debug Unsigned | `ing.fuyaoskyrocket.colorpicker.debug.unsigned` | Fuyao Color Debug Unsigned | `:app:assembleDebugUnsigned` | Unsigned debug APK for inspection |
+| Beta | `ing.fuyaoskyrocket.colorpicker.beta` | Fuyao Color Beta | `:app:installDebug` | Local development |
+| Beta Unsigned | `ing.fuyaoskyrocket.colorpicker.beta.unsigned` | Fuyao Color Beta Unsigned | `:app:assembleDebugUnsigned` | Unsigned Beta APK for inspection |
 
 Unsigned APKs cannot be installed directly. Shared Android Studio run configurations live in `.run/`.
 

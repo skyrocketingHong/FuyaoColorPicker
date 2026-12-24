@@ -60,7 +60,7 @@ subprocess.run(['adb', 'install', '-r', apk], check=True)
 PY
 ```
 
-每种类型提供四个架构包及一个通用包，用 `output-metadata.json` 选择 APK。GitHub 版本标签构建同时提供 Release 和 Debug，分别验证发布证书与开发证书。Debug 和 Debug Unsigned 带右上角标及异常报告。未签名包仅供单独构建。签名配置见 FuyaoUI 的 `docs/Integration_ZH.md`。
+每种类型提供四个架构包及一个通用包，用 `output-metadata.json` 选择 APK。GitHub 版本标签构建同时提供 Release 和 Beta，分别验证发布证书与开发证书。debug 任务产出经 Release 优化的 Beta 包。关于页展示安装包内的构建号。未签名包仅供单独构建。签名配置见 FuyaoUI 的 `docs/Integration_ZH.md`。
 
 ### 签名与构建变体
 
@@ -70,8 +70,8 @@ PY
 | --- | --- | --- | --- | --- |
 | Release | `ing.fuyaoskyrocket.colorpicker` | Fuyao Color | `:app:installRelease` | 标准 Release 包（配置私钥后可发布） |
 | Release Unsigned | `ing.fuyaoskyrocket.colorpicker.unsigned` | Fuyao Color Release Unsigned | `:app:assembleReleaseUnsigned` | 供检查的未签名 Release 包 |
-| Debug | `ing.fuyaoskyrocket.colorpicker.debug` | Fuyao Color Debug | `:app:installDebug` | 本地开发安装 |
-| Debug Unsigned | `ing.fuyaoskyrocket.colorpicker.debug.unsigned` | Fuyao Color Debug Unsigned | `:app:assembleDebugUnsigned` | 供检查的未签名 Debug 包 |
+| Beta | `ing.fuyaoskyrocket.colorpicker.beta` | Fuyao Color Beta | `:app:installDebug` | 本地开发安装 |
+| Beta Unsigned | `ing.fuyaoskyrocket.colorpicker.beta.unsigned` | Fuyao Color Beta Unsigned | `:app:assembleDebugUnsigned` | 供检查的未签名 Beta 包 |
 
 未签名 APK 无法直接安装。四个变体对应的 Android Studio 运行配置放在 `.run/`。
 
