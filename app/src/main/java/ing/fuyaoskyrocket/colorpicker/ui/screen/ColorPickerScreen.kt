@@ -59,7 +59,7 @@ internal fun colorPickerApp(vm: ColorPickerViewModel): AppSpec {
             LibraryNotice("Fuyao Color", license, licenses = mapOf("AGPL-3.0-only" to "$project/blob/main/LICENSE")),
             LibraryNotice("Color Picker", license, licenses = mapOf("GPL-3.0-only" to "$project/blob/main/LICENSES/GPL-3.0.txt")),
         ) },
-    ))
+    ), appIcons = colorAppIcons())
 }
 
 @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)

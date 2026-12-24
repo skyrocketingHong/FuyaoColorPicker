@@ -77,4 +77,12 @@
     <string name="about_features">功能说明</string>
     <string name="about_color_representations">RGB / HSL / CMYK / CIELAB / LCH / OKLab / OKLCH / XYZ / CSS / RAL</string>
     <string name="close">关闭</string>
+    <string name="app_icon_ceramic_label">陶白测色仪（默认）</string>
+    <string name="app_icon_ceramic_summary">哑光陶白光学刻度环，配深灰阳极氧化腔体与紫晶取样芯</string>
+    <string name="app_icon_violet_label">紫韵棱镜</string>
+    <string name="app_icon_violet_summary">经典堇紫光学测色环与高亮棱镜取样窗</string>
+    <string name="app_icon_obsidian_label">暗夜黑曜</string>
+    <string name="app_icon_obsidian_summary">深炭黑哑光测色环，搭配紫光校准芯</string>
+    <string name="app_icon_monet_label">动态莫奈</string>
+    <string name="app_icon_monet_summary">测色环与腔体自动跟随系统壁纸配色</string>
 </resources>

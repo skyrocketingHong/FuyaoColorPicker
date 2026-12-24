@@ -77,4 +77,12 @@
     <string name="about_features">Features</string>
     <string name="about_color_representations">RGB / HSL / CMYK / CIELAB / LCH / OKLab / OKLCH / XYZ / CSS / RAL</string>
     <string name="close">Close</string>
+    <string name="app_icon_ceramic_label">Ceramic Loupe (Default)</string>
+    <string name="app_icon_ceramic_summary">Matte ceramic calibration dial in a dark anodized optical housing</string>
+    <string name="app_icon_violet_label">Violet Prism</string>
+    <string name="app_icon_violet_summary">Signature violet anodized loupe with luminous sample core</string>
+    <string name="app_icon_obsidian_label">Obsidian Matte</string>
+    <string name="app_icon_obsidian_summary">Dark charcoal matte colorimeter dial with violet calibration core</string>
+    <string name="app_icon_monet_label">Dynamic Monet</string>
+    <string name="app_icon_monet_summary">Adapts dial and housing colors to your wallpaper</string>
 </resources>
