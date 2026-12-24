@@ -4,7 +4,7 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。
 
-## 未发布
+## 27.0.2（2026-12-24）
 
 - Beta 包可与正式版并行安装，保留调试能力和异常报告。关于页统一展示产品版本和构建号。
 

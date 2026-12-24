@@ -16,14 +16,14 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&amp;logoColor=white" alt="Android 8.0+">
-  <img src="https://img.shields.io/badge/version-27.0.1-4F6B00" alt="版本 27.0.1">
+  <img src="https://img.shields.io/badge/version-27.0.2-4F6B00" alt="版本 27.0.2">
   <img src="https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.4.21">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-blue" alt="AGPL-3.0-only"></a>
 </p>
 
 Fuyao Color 通过 Android 系统 Photo Picker 或系统相机导入图片并实时采样像素，保留解码后的原始色彩空间，不把所有图片压成单一显示 RGB。只要图片、系统和屏幕支持，还能查看 Ultra HDR 增益图参数并切换 HDR 窗口显示。
 
-当前版本：**27.0.1** · 应用 ID：`ing.fuyaoskyrocket.colorpicker`
+当前版本：**27.0.2** · 应用 ID：`ing.fuyaoskyrocket.colorpicker`
 
 ## 功能
 
@@ -60,7 +60,7 @@ subprocess.run(['adb', 'install', '-r', apk], check=True)
 PY
 ```
 
-每种类型提供四个架构包及一个通用包，用 `output-metadata.json` 选择 APK。GitHub 版本标签构建同时提供 Release 和 Beta，分别验证发布证书与开发证书。debug 任务生成可调试的 Beta 包，保留 BETA 角标和异常报告。关于页展示安装包内的构建号。未签名包仅供单独构建。签名配置见 FuyaoUI 的 `docs/Integration_ZH.md`。
+本地默认打包签名 Release。推送到 `main`、`beta`、`beta/**` 或推送 `vY.M.P-beta…` 标签时，GitHub Actions 仅打包可调试的签名 Beta，产物保存在 Actions，不创建 Release。只有正式版本标签 `vY.M.P` 进入发布流程。 各渠道提供四个 ABI 包和一个通用包。
 
 ### 签名与构建变体
 
@@ -69,11 +69,8 @@ PY
 | 变体 | 应用 ID | 应用名称 | Gradle 任务 | 用途 |
 | --- | --- | --- | --- | --- |
 | Release | `ing.fuyaoskyrocket.colorpicker` | Fuyao Color | `:app:installRelease` | 标准 Release 包（配置私钥后可发布） |
-| Release Unsigned | `ing.fuyaoskyrocket.colorpicker.unsigned` | Fuyao Color Release Unsigned | `:app:assembleReleaseUnsigned` | 供检查的未签名 Release 包 |
 | Beta | `ing.fuyaoskyrocket.colorpicker.beta` | Fuyao Color Beta | `:app:installDebug` | 本地开发安装 |
-| Beta Unsigned | `ing.fuyaoskyrocket.colorpicker.beta.unsigned` | Fuyao Color Beta Unsigned | `:app:assembleDebugUnsigned` | 供检查的未签名 Beta 包 |
 
-未签名 APK 无法直接安装。四个变体对应的 Android Studio 运行配置放在 `.run/`。
 
 ## 仓库结构
 

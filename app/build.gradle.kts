@@ -6,7 +6,7 @@ plugins {
     id("ing.fuyaoskyrocket.ui.apk") version "27.0.0"
 }
 
-val appVersion = "27.0.1"
+val appVersion = "27.0.2"
 fuyaoApk {
     productVersion.set(appVersion)
 }
@@ -62,20 +62,6 @@ android {
             applicationIdSuffix = ".beta"
             manifestPlaceholders["appLabel"] = "Fuyao Color Beta"
         }
-        create("debugUnsigned") {
-            initWith(getByName("debug"))
-            signingConfig = null
-            applicationIdSuffix = ".beta.unsigned"
-            manifestPlaceholders["appLabel"] = "Fuyao Color Beta Unsigned"
-            matchingFallbacks += "debug"
-        }
-        create("releaseUnsigned") {
-            initWith(getByName("release"))
-            signingConfig = null
-            applicationIdSuffix = ".unsigned"
-            manifestPlaceholders["appLabel"] = "Fuyao Color Release Unsigned"
-            matchingFallbacks += "release"
-        }
     }
 
     buildFeatures {
@@ -92,7 +78,6 @@ android {
 
 dependencies {
     debugImplementation("ing.fuyaoskyrocket.ui:diagnostics:27.0.0")
-    add("debugUnsignedImplementation", "ing.fuyaoskyrocket.ui:diagnostics:27.0.0")
     implementation("ing.fuyaoskyrocket.ui:liquidglass:27.0.0")
     implementation("androidx.core:core-ktx:1.16.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")

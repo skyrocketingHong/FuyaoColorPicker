@@ -4,7 +4,7 @@ English | [简体中文](./CHANGELOG_ZH.md)
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## Unreleased
+## 27.0.2 (2026-12-24)
 
 - Beta builds install alongside Release and keep debugging and crash reporting enabled. About shows the product version and installed build number.
 

@@ -16,14 +16,14 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&amp;logoColor=white" alt="Android 8.0+">
-  <img src="https://img.shields.io/badge/version-27.0.1-4F6B00" alt="Version 27.0.1">
+  <img src="https://img.shields.io/badge/version-27.0.2-4F6B00" alt="Version 27.0.2">
   <img src="https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.4.21">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-blue" alt="AGPL-3.0-only"></a>
 </p>
 
 Fuyao Color picks pixels from any photo opened via the Android system Photo Picker or camera, keeping the image's decoded color space intact instead of collapsing everything into one display RGB value. On supported photos, devices, and Android versions, it also inspects Ultra HDR gain maps and toggles HDR window display.
 
-Current release: **27.0.1** · Application ID: `ing.fuyaoskyrocket.colorpicker`
+Current release: **27.0.2** · Application ID: `ing.fuyaoskyrocket.colorpicker`
 
 ## Features
 
@@ -60,7 +60,7 @@ subprocess.run(['adb', 'install', '-r', apk], check=True)
 PY
 ```
 
-Each build type produces four ABI splits and one universal APK. Select files using `output-metadata.json`. GitHub tag builds include signed Release and Beta APKs with separate verified certificates. The debug tasks produce debuggable Beta packages with the BETA ribbon and crash reports. About shows the installed build number. Unsigned APKs are separate build options. See `docs/Integration.md` in FuyaoUI for signing configuration.
+Local builds default to signed Release APKs. Pushes to `main`, `beta`, `beta/**` or `vY.M.P-beta…` tags build only signed, debuggable Beta APKs as Actions artifacts. Only stable `vY.M.P` tags enter the release workflow. Each channel provides four ABI splits and a universal APK.
 
 ### Signing and Variants
 
@@ -69,11 +69,8 @@ Copy `signing.properties.example` to `signing.properties` (Git-ignored) and fill
 | Variant | Application ID | App label | Gradle task | Purpose |
 | --- | --- | --- | --- | --- |
 | Release | `ing.fuyaoskyrocket.colorpicker` | Fuyao Color | `:app:installRelease` | Standard release build (publishable when privately signed) |
-| Release Unsigned | `ing.fuyaoskyrocket.colorpicker.unsigned` | Fuyao Color Release Unsigned | `:app:assembleReleaseUnsigned` | Unsigned release APK for inspection |
 | Beta | `ing.fuyaoskyrocket.colorpicker.beta` | Fuyao Color Beta | `:app:installDebug` | Local development |
-| Beta Unsigned | `ing.fuyaoskyrocket.colorpicker.beta.unsigned` | Fuyao Color Beta Unsigned | `:app:assembleDebugUnsigned` | Unsigned Beta APK for inspection |
 
-Unsigned APKs cannot be installed directly. Shared Android Studio run configurations live in `.run/`.
 
 ## Project Structure
 
