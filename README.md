@@ -16,14 +16,14 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&amp;logoColor=white" alt="Android 8.0+">
-  <img src="https://img.shields.io/badge/version-27.0.3-4F6B00" alt="Version 27.0.3">
+  <img src="https://img.shields.io/badge/version-27.0.4-4F6B00" alt="Version 27.0.4">
   <img src="https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.4.21">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-blue" alt="AGPL-3.0-only"></a>
 </p>
 
 Fuyao Color picks pixels from any photo opened via the Android system Photo Picker or camera, keeping the image's decoded color space intact instead of collapsing everything into one display RGB value. On supported photos, devices, and Android versions, it also inspects Ultra HDR gain maps and toggles HDR window display.
 
-Current release: **27.0.3** · Application ID: `ing.fuyaoskyrocket.colorpicker`
+Project version **27.0.4** · Application ID: `ing.fuyaoskyrocket.colorpicker`
 
 ## Features
 
@@ -46,7 +46,7 @@ Current release: **27.0.3** · Application ID: `ing.fuyaoskyrocket.colorpicker`
 
 Requires Android 8.0 (API 26)+ to run, and JDK 17 with Android SDK platforms 37.0 and 37.2 (Gradle 9.9.3, AGP 9.5.3, Kotlin 2.4.21) to build.
 
-Place FuyaoUI 27.1.1 next to this checkout. Publish its local Maven artifacts before the first build and after library changes. If the artifacts already exist, skip the first command and pass `-PfuyaoRepository=<repository URI>` to the app build.
+Place FuyaoUI 27.2.0 next to this checkout. Publish its local Maven artifacts before the first build and after library changes. If the artifacts already exist, skip the first command and pass `-PfuyaoRepository=<repository URI>` to the app build.
 
 ```bash
 (cd ../FuyaoUI && ./gradlew :core:publishReleasePublicationToStagingRepository :ui:publishReleasePublicationToStagingRepository :liquidglass:publishReleasePublicationToStagingRepository)
