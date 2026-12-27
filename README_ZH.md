@@ -16,14 +16,14 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&amp;logoColor=white" alt="Android 8.0+">
-  <img src="https://img.shields.io/badge/version-27.0.4-4F6B00" alt="版本 27.0.4">
+  <img src="https://img.shields.io/badge/version-27.0.5-4F6B00" alt="版本 27.0.5">
   <img src="https://img.shields.io/badge/Kotlin-2.4.21-7F52FF?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.4.21">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-blue" alt="AGPL-3.0-only"></a>
 </p>
 
 Fuyao Color 通过 Android 系统 Photo Picker 或系统相机导入图片并实时采样像素，保留解码后的原始色彩空间，不把所有图片压成单一显示 RGB。只要图片、系统和屏幕支持，还能查看 Ultra HDR 增益图参数并切换 HDR 窗口显示。
 
-当前版本：**27.0.4** · 应用 ID：`ing.fuyaoskyrocket.colorpicker`
+当前版本：**27.0.5** · 应用 ID：`ing.fuyaoskyrocket.colorpicker`
 
 ## 功能
 
@@ -46,7 +46,7 @@ Fuyao Color 通过 Android 系统 Photo Picker 或系统相机导入图片并实
 
 运行需要 Android 8.0（API 26）及以上；构建需要 JDK 17 与 Android SDK Platform 37.0、37.2（Gradle 9.9.3、AGP 9.5.3、Kotlin 2.4.21）。
 
-将 FuyaoUI 27.2.0 与本仓库放在同一父目录。首次构建或修改公共库后，先生成本地 Maven 制品，再构建应用。如果已有这组制品，可跳过第一条命令，在应用构建时用 `-PfuyaoRepository=<仓库 URI>` 指定位置。
+将 FuyaoUI 27.2.1 与本仓库放在同一父目录。首次构建或修改公共库后，先生成本地 Maven 制品，再构建应用。如果已有这组制品，可跳过第一条命令，在应用构建时用 `-PfuyaoRepository=<仓库 URI>` 指定位置。
 
 ```bash
 (cd ../FuyaoUI && ./gradlew :core:publishReleasePublicationToStagingRepository :ui:publishReleasePublicationToStagingRepository :liquidglass:publishReleasePublicationToStagingRepository)

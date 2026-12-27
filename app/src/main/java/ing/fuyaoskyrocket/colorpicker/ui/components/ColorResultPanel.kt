@@ -8,13 +8,10 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
-import ing.fuyaoskyrocket.ui.LocalAppMotionEnabled
-import ing.fuyaoskyrocket.ui.app.LocalTabAnimation
+import ing.fuyaoskyrocket.ui.app.rememberTabSelection
 import ing.fuyaoskyrocket.ui.component.*
-import kotlinx.coroutines.launch
 import ing.fuyaoskyrocket.ui.AppUiTheme
 import android.graphics.Bitmap
 import androidx.annotation.DrawableRes
@@ -61,9 +58,6 @@ internal fun ColorResultPanel(
     modifier: Modifier = Modifier,
 ) {
     val pages = rememberPagerState { ColorValueTab.entries.size }
-    val scope = rememberCoroutineScope()
-    val motion = LocalAppMotionEnabled.current
-    val animation = LocalTabAnimation.current
     val canToggleHdr = photoColorInfo?.hasGainmap == true
     val hdrStateDescription = when {
         !canToggleHdr -> stringResource(R.string.hdr_action_unavailable)
@@ -101,12 +95,7 @@ internal fun ColorResultPanel(
                 hdrDisplayEnabled = hdrDisplayEnabled,
                 hdrStateDescription = hdrStateDescription,
                 selectedTabIndex = pages.currentPage,
-                onTabSelected = { target ->
-                    scope.launch {
-                        if (motion) pages.animateScrollToPage(target, animationSpec = animation.spec)
-                        else pages.scrollToPage(target)
-                    }
-                },
+                onTabSelected = rememberTabSelection(pages),
                 onShowPhotoInfo = onShowPhotoInfo,
                 onHdrDisplayEnabledChange = onHdrDisplayEnabledChange,
                 modifier = Modifier.fillMaxWidth(),

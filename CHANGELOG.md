@@ -4,6 +4,12 @@ English | [简体中文](./CHANGELOG_ZH.md)
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## 27.0.5 (Unreleased)
+
+### Fixed
+
+- Settings use the shared title and back transitions. Color space tabs follow the same motion preference as the other Fuyao apps.
+
 ## 27.0.4 (2026-12-27)
 
 ### Improved
