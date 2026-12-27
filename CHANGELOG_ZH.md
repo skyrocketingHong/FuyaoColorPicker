@@ -4,9 +4,13 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。
 
-## 27.0.4（未发布）
+## 27.0.4（2026-12-27）
 
-- 更新公共设置转场和动效选项，取色区域和颜色计算保持不变。
+### 优化
+
+- 改进设置页转场。切换返回动画和顶栏玻璃选项时，相关设置随选择展开或收起。取色区域和颜色计算保持不变。
+
+[完整更新日志](https://github.com/skyrocketingHong/FuyaoColorPicker/blob/v27.0.4/CHANGELOG_ZH.md)
 
 ## 27.0.3（2026-12-27）
 

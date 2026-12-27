@@ -4,9 +4,13 @@ English | [简体中文](./CHANGELOG_ZH.md)
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## 27.0.4 (Unreleased)
+## 27.0.4 (2026-12-27)
 
-- Updated shared settings transitions and motion preferences. The sampling area and color calculations are unchanged.
+### Improved
+
+- Improved settings transitions. Related controls expand and collapse as you change back animations and toolbar glass options. The sampling area and color calculations are unchanged.
+
+[Full changelog](https://github.com/skyrocketingHong/FuyaoColorPicker/blob/v27.0.4/CHANGELOG.md)
 
 ## 27.0.3 (2026-12-27)
 
