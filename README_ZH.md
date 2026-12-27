@@ -72,6 +72,17 @@ PY
 | Beta | `ing.fuyaoskyrocket.colorpicker.beta` | Fuyao Color Beta | `:app:installDebug` | 本地开发安装 |
 
 
+### 发布基线校验
+
+在仓库根目录使用工作流固定的 FuyaoUI 版本。用 GitHub CLI 登录后，第一条命令读取最近一次正式发布的标签、两种渠道的附件及 SHA-256 清单。完成同一批签名 Beta 和 Release 构建后，运行第二条命令核对各 ABI 的包名、构建号、签名和调试状态。
+
+```bash
+python3 ../FuyaoUI/tools/android_ci.py baseline FuyaoColorPicker .
+python3 ../FuyaoUI/tools/android_ci.py check FuyaoColorPicker . both
+```
+
+次版本号决定正式构建字母（0 对应 A，25 对应 Z，26 对应 AA）。校正字母时保留补丁序号。按包名分别检查 versionCode 严格递增。核验不通过时停止发布，保留本地计数器。新版本正式发布后，确认签名和附件摘要，再给第一条命令追加 `--write`，复查版本、构建号、累计计数和安装版本码的差异后提交。单独的标签或试包不能作为发布回执。
+
 ## 仓库结构
 
 | 路径 | 说明 |
