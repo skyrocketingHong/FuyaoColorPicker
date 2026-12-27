@@ -4,6 +4,20 @@ English | [简体中文](./CHANGELOG_ZH.md)
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## 27.0.3 (2026-12-27)
+
+### Added
+
+- Choose Mochi among 12 design styles. Each name now includes a short description of its colors, layout or interactions.
+- Added five layered launcher icons including the classic eyedropper. Preview icons and splash animations before switching.
+
+### Improved
+
+- Refined highlights and press feedback on glass toolbar buttons. The sampler stays fixed and the lenses exclude the image being sampled.
+- Aligned preference rows, dropdown options and slider labels. Long text wraps to fit the available width.
+
+[Full changelog](https://github.com/skyrocketingHong/FuyaoColorPicker/blob/v27.0.3/CHANGELOG.md)
+
 ## 27.0.2 (2026-12-24)
 
 - Beta builds install alongside Release and keep debugging and crash reporting enabled. About shows the product version and installed build number.
